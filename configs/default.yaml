@@ -1,0 +1,36 @@
+depth:
+  min_mm: 200
+  max_mm: 1500
+  colormap: INFERNO   # Options: INFERNO, JET, HOT, PLASMA
+
+roi:
+  # Steering wheel region in top-view frame (224x171 px)
+  # Adjust after visual inspection of your extracted frames
+  x: 60
+  y: 80
+  w: 104
+  h: 60
+
+clip:
+  model: ViT-B-32
+  pretrained: openai   # or laion2b_s34b_b79k for open_clip alternatives
+
+training:
+  epochs: 10
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+  frames_per_session: 50
+  unfreeze_last_n_blocks: 2   # 0 = head only, 2 = last 2 transformer blocks + head
+  seed: 42
+
+inference:
+  stride: 5           # Process every Nth frame (1 = all frames, 5 = 9fps effective)
+  smooth_window: 15   # Temporal smoothing window in frames (0 = off)
+  top_folder: top_depth   # Name of top-view depth folder inside each session
+
+paths:
+  # Override these at runtime via CLI args
+  dataset_dir: ~
+  out_dir: ./results
+  checkpoint: ~
